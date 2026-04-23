@@ -47,18 +47,17 @@ export class PessoaService {
     );
   }
 
-  private handleError(error: HttpErrorResponse) {
-    let errorMessage = 'Ocorreu um erro desconhecido!';
-    if (error.error instanceof ErrorEvent) {
-      // Erro no lado do cliente ou rede
-      errorMessage = `Erro: ${error.error.message}`;
-    } else {
-      // Erro retornado pelo backend (ex: 400, 404, 500)
-      errorMessage = `Código do Erro: ${error.status}\nMensagem: ${error.message}`;
-    }
+  private handleError(error: HttpErrorResponse) { 
+  let errorMessage = '';
+
+  if (error.error instanceof ErrorEvent) {
+    errorMessage = `Erro: ${error.error.message}`;
+  } else {
+    // Agora o VS Code vai saber que o .status e o .message existem!
+    errorMessage = `Código do Erro: ${error.status}\nMensagem: ${error.message}`;
+  }
     console.error(errorMessage);
-    // Retorna um observable com a mensagem de erro para o componente lidar
-    return throwError(() => new Error('Falha na comunicação com a API. Verifique os dados e tente novamente.'));
+    return throwError(() => error);
   }
   
 }
