@@ -1,6 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
+import { ApplicationConfig } from '@angular/core';
+import { RouterOutlet, provideRouter } from '@angular/router';
+import { routes } from './app.routes';
+import { provideHttpClient } from '@angular/common/http';
+import { provideEnvironmentNgxMask } from 'ngx-mask'; // 
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet],
@@ -10,3 +13,10 @@ import { RouterOutlet } from '@angular/router';
 export class App {
   protected readonly title = signal('desafio-tre');
 }
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes),
+    provideHttpClient(),
+    provideEnvironmentNgxMask()
+  ]
+};

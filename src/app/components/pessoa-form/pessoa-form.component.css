@@ -1,0 +1,132 @@
+/* Container Principal */
+.form-container {
+  max-width: 900px; /* Largura ideal para formulários longos */
+  margin: 40px auto;
+  padding: 35px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Sombra elegante */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h2 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 30px;
+  font-weight: bold;
+}
+
+/* Estilização das Seções (Fieldsets) */
+fieldset {
+  border: 1px solid #e0e4e8;
+  border-radius: 8px;
+  padding: 25px 20px;
+  margin-bottom: 30px;
+  background-color: #fcfcfc;
+}
+
+legend {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0056b3;
+  background-color: #e9f2fb;
+  padding: 6px 15px;
+  border-radius: 20px;
+  border: 1px solid #d0e3f5;
+}
+
+/* O Segredo: CSS Grid para colocar os campos lado a lado */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Cria colunas flexíveis */
+  gap: 20px; /* Espaço entre os campos */
+}
+
+/* Campos Específicos que precisam ocupar a linha inteira */
+.full-width {
+  grid-column: 1 / -1; 
+}
+
+/* Estilização dos Inputs e Labels */
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #495057;
+  font-size: 14px;
+}
+
+input, select {
+  padding: 12px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+/* Efeito ao focar no campo (Clicar para digitar) */
+input:focus, select:focus {
+  outline: none;
+  border-color: #0056b3;
+  box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.15);
+}
+
+/* Estilo para campos bloqueados (como o CPF na edição) */
+input:disabled {
+  background-color: #e9ecef;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Área dos Botões */
+.button-container {
+  display: flex;
+  justify-content: flex-end; /* Joga os botões para a direita */
+  gap: 15px;
+  margin-top: 10px;
+  padding-top: 25px;
+  border-top: 2px solid #f1f3f5;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s, transform 0.1s;
+}
+ 
+button:active {
+  transform: scale(0.98); /* Efeito de clique afundando */
+}
+
+.btn-salvar {
+  background-color: #28a745; /* Verde corporativo */
+  color: white;
+}
+
+.btn-salvar:hover:not(:disabled) {
+  background-color: #218838;
+}
+
+.btn-salvar:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+.btn-voltar {
+  background-color: #f8f9fa;
+  color: #333;
+  border: 1px solid #ced4da;
+}
+
+.btn-voltar:hover {
+  background-color: #e2e6ea;
+}

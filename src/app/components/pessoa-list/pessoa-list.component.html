@@ -1,0 +1,98 @@
+<div class="list-container">
+  <h2>Usuários</h2>
+
+  <div class="actions-bar">
+    <input 
+      type="text" 
+      [(ngModel)]="termoPesquisa" 
+      (input)="filtrar()" 
+      placeholder="Pesquisar por Nome ou CPF..."
+      class="search-input"
+    >
+    <button routerLink="/novo" class="btn-novo" title="Cadastrar nova pessoa">+</button>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 50px; text-align: center;"></th> 
+        <th>Nome</th>
+        <th>CPF</th>
+        <th>E-mail</th>
+        <th>Celular</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (pessoa of pessoasFiltradas; track $index) {
+        
+        <tr>
+          <td style="text-align: center;">
+            <button type="button" (click)="toggleExpandir(pessoa.cpf)" class="btn-expand">
+              <span class="material-symbols-outlined" translate="no">
+                {{ cpfExpandido === pessoa.cpf ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+              </span>
+            </button>
+          </td>
+
+          <td>{{ pessoa.nome }}</td>
+          <td>{{ pessoa.cpf }}</td>
+          <td>{{ pessoa.email }}</td>
+          <td>{{ pessoa.celular }}</td>
+          
+          <td class="action-buttons">
+            <button type="button" (click)="editar(pessoa.cpf)" class="btn-edit" title="Editar">
+              <span class="material-symbols-outlined" translate="no">edit</span>
+            </button>
+
+            <button type="button" (click)="excluir(pessoa.cpf)" class="btn-delete" title="Excluir">
+              <span class="material-symbols-outlined" translate="no">delete</span>
+            </button>  
+          </td>
+        </tr>
+
+        @if (cpfExpandido === pessoa.cpf) {
+          <tr class="expanded-row">
+            <td colspan="6">
+              <div class="expanded-content">
+                <div class="info-group">
+                  <strong>RG:</strong> {{ pessoa.rg || 'Não informado' }}
+                </div>
+                <div class="info-group">
+                  <strong>Data Nasc:</strong> {{ pessoa.data_nasc || 'Não informado' }}
+                </div>
+                <div class="info-group">
+                  <strong>Sexo:</strong> {{ pessoa.sexo || 'Não informado' }}
+                </div>
+                <div class="info-group" style="grid-column: 1 / -1;">
+                  <strong>Endereço:</strong> 
+                  {{ pessoa.endereco || 'Não informado' }}, {{ pessoa.numero || 'S/N' }} - {{ pessoa.bairro || '-' }}, {{ pessoa.cidade || '-' }} / {{ pessoa.estado || '-' }}
+                </div>
+              </div>
+            </td>
+          </tr>
+        }
+
+      } @empty {
+        <tr>
+          <td colspan="6" style="text-align: center;">Nenhuma pessoa encontrada.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="pagination-controls">
+    <button type="button" (click)="paginaAnterior()" [disabled]="offsetAtual === 0" class="btn-page">
+      <span class="material-symbols-outlined" translate="no">chevron_left</span>
+      Anterior
+    </button>
+    
+    <span class="page-info">Página {{ (offsetAtual / limitePorPagina) + 1 }}</span>
+
+    <button type="button" (click)="proximaPagina()" [disabled]="!temMaisPaginas" class="btn-page">
+      Próximo
+      <span class="material-symbols-outlined" translate="no">chevron_right</span>
+    </button>
+  </div>
+
+</div>
